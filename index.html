@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧭 Questionnaire Patrimoine Managérial — Management Régénératif</title>
+    <meta name="description" content="Découvrez votre Patrimoine Managérial en 20 situations concrètes. Basé sur le Chapitre 3 du livre Management Régénératif de Benjamin Chaminade.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;500;600&family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        :root {
+            --bg-deep: #0B1120;
+            --bg-card: rgba(255,255,255,0.035);
+            --bg-card-hover: rgba(255,255,255,0.06);
+            --border-subtle: rgba(255,255,255,0.07);
+            --text-primary: #F1F3F5;
+            --text-secondary: #ADB5BD;
+            --text-muted: #6C757D;
+            --accent-orange: #FF6B35;
+            --accent-amber: #F7931E;
+            --bleu-profond: #0f172a;
+            --bleu-moyen: #1e293b;
+            --bleu-clair: #334155;
+            --gris-bleu: #64748b;
+            --gris-clair: #94a3b8;
+            --blanc: #f8fafc;
+            --blanc-pur: #ffffff;
+            --or: #fbbf24;
+            --or-fonce: #d97706;
+            --vert: #10b981;
+            --rouge: #ef4444;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'DM Sans', 'Source Sans 3', system-ui, sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            line-height: 1.7;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ============================================================
+           HERO HEADER — style Thermomètre des 7 Crises
+        ============================================================ */
+        .hero-header {
+            background: linear-gradient(135deg, #131B2E 0%, #1E293B 100%);
+            border-bottom: 3px solid var(--or-fonce);
+            padding: 40px 20px 32px;
+            text-align: center;
+        }
+        .hero-header .icon-hero {
+            font-size: 64px;
+            filter: drop-shadow(0 4px 24px rgba(251,191,36,0.35));
+            margin-bottom: 12px;
+            display: block;
+            line-height: 1;
+        }
+        .hero-header h1 {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(22px, 5vw, 32px);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        .hero-header .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+        .hero-header .hero-subtitle em {
+            color: var(--or);
+            font-style: normal;
+            font-weight: 600;
+        }
+        .hero-header .hero-chapitre {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 5px 16px;
+            border-radius: 20px;
+            background: rgba(251,191,36,0.1);
+            border: 1px solid rgba(251,191,36,0.25);
+            color: var(--or);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        /* Intro body */
+        #intro {
+            padding: 2.5rem 0;
+        }
+
+        .intro-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 1.15rem;
+        }
+
+        /* Stats row (style crises) */
+        .stats-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 0 0 2rem;
+        }
+        .stat-item {
+            flex: 1 1 140px;
+            text-align: center;
+            padding: 14px 8px;
+            background: var(--bg-card);
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+        }
+        .stat-item .si-icon { font-size: 26px; }
+        .stat-item .si-val { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-top: 4px; }
+        .stat-item .si-sub { font-size: 11px; color: var(--text-muted); }
+
+        .btn-start {
+            display: inline-block;
+            padding: 14px 44px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: var(--bleu-profond);
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            box-shadow: 0 4px 24px rgba(251,191,36,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            letter-spacing: 0.3px;
+        }
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(251,191,36,0.4);
+        }
+
+        .intro-footer-note {
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Quiz */
+        #quiz { display: none; }
+
+        .progress { margin-bottom: 2.5rem; }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+        .progress-text { color: var(--gris-bleu); font-size: 0.9rem; }
+        .progress-percent { color: var(--or); font-size: 0.9rem; font-weight: 600; }
+        .progress-bar {
+            height: 4px;
+            background: var(--bleu-clair);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            border-radius: 2px;
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .question-card {
+            background: linear-gradient(135deg, rgba(51,65,85,0.5) 0%, rgba(30,41,59,0.8) 100%);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(148,163,184,0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .question-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: var(--bleu-profond);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .question-text {
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 1.4rem;
+            color: var(--blanc);
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .answers { display: flex; flex-direction: column; gap: 0.75rem; }
+        .answer-btn {
+            background: rgba(51,65,85,0.3);
+            border: 1px solid rgba(148,163,184,0.15);
+            border-radius: 12px;
+            padding: 1.1rem 1.25rem;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            width: 100%;
+            font-family: 'DM Sans', sans-serif;
+            color: #e2e8f0;
+        }
+        .answer-btn:hover {
+            background: rgba(51,65,85,0.5);
+            border-color: rgba(148,163,184,0.3);
+        }
+        .answer-letter {
+            width: 28px; height: 28px; min-width: 28px;
+            border-radius: 50%;
+            background: rgba(148,163,184,0.2);
+            color: var(--gris-clair);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem; font-weight: 600; flex-shrink: 0;
+        }
+        .answer-text { color: #e2e8f0; font-size: 0.95rem; line-height: 1.5; }
+
+        /* Résultats */
+        #resultats { display: none; }
+
+        .resultats-header { text-align: center; margin-bottom: 2.5rem; }
+        .resultats-label {
+            color: var(--or);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 0.75rem;
+        }
+        .resultats-title {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(2rem, 6vw, 2.8rem);
+            color: var(--blanc);
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+        .resultats-subtitle {
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 1.2rem;
+            color: var(--gris-clair);
+            font-style: italic;
+        }
+
+        .radar-container {
+            background: rgba(51,65,85,0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(148,163,184,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .radar-title {
+            color: var(--gris-clair);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .top3-section { margin-bottom: 2rem; }
+        .top3-title {
+            color: var(--or);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .patrimoine-detail {
+            background: rgba(51,65,85,0.3);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(148,163,184,0.1);
+        }
+        .patrimoine-detail-header {
+            display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+        }
+        .patrimoine-rank {
+            width: 36px; height: 36px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1rem; flex-shrink: 0;
+        }
+        .patrimoine-rank.rank-1 { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: var(--bleu-profond); }
+        .patrimoine-rank.rank-2 { background: linear-gradient(135deg, #94a3b8, #64748b); color: var(--blanc); }
+        .patrimoine-rank.rank-3 { background: linear-gradient(135deg, #b45309, #92400e); color: var(--blanc); }
+        .patrimoine-detail-info { flex: 1; }
+        .patrimoine-detail-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem; color: var(--blanc); margin-bottom: 0.25rem;
+        }
+        .patrimoine-detail-score { font-size: 0.9rem; color: var(--gris-clair); }
+        .patrimoine-detail-icon { font-size: 2.5rem; }
+        .patrimoine-detail-desc {
+            color: #e2e8f0; font-size: 0.95rem; line-height: 1.7;
+            margin-bottom: 1rem;
+            font-family: 'Crimson Text', Georgia, serif;
+        }
+        .patrimoine-detail-action {
+            background: rgba(251,191,36,0.1);
+            border-left: 3px solid var(--or);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+        .patrimoine-detail-action-title {
+            color: var(--or); font-size: 0.85rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;
+        }
+        .patrimoine-detail-action-text { color: #e2e8f0; font-size: 0.9rem; line-height: 1.6; }
+
+        .synergie-card {
+            background: linear-gradient(135deg, rgba(124,58,237,0.2) 0%, rgba(37,99,235,0.2) 100%);
+            border-radius: 16px; padding: 2rem; margin-bottom: 2rem;
+            border: 1px solid rgba(124,58,237,0.3);
+        }
+        .synergie-badge {
+            display: inline-block;
+            background: rgba(124,58,237,0.25);
+            border: 1px solid rgba(124,58,237,0.4);
+            color: #c4b5fd;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            padding: 4px 14px;
+            border-radius: 20px;
+            margin-bottom: 0.75rem;
+        }
+        .synergie-nom {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--blanc);
+            margin-bottom: 0.25rem;
+            line-height: 1.2;
+        }
+        .synergie-signature {
+            font-family: 'Crimson Text', Georgia, serif;
+            font-size: 1.15rem;
+            font-style: italic;
+            color: #c4b5fd;
+            margin-bottom: 0.5rem;
+        }
+        .synergie-title {
+            color: var(--blanc);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.3rem; margin-bottom: 1rem;
+            display: flex; align-items: center; gap: 0.75rem;
+        }
+        .synergie-text {
+            color: #e2e8f0; font-size: 1rem; line-height: 1.8;
+            font-family: 'Crimson Text', Georgia, serif;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem; margin-bottom: 2rem;
+        }
+        .card-atouts {
+            background: rgba(16,185,129,0.1);
+            border-radius: 16px; padding: 1.5rem;
+            border: 1px solid rgba(16,185,129,0.2);
+        }
+        .card-dangers {
+            background: rgba(239,68,68,0.1);
+            border-radius: 16px; padding: 1.5rem;
+            border: 1px solid rgba(239,68,68,0.2);
+        }
+        .card-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+        .card-header-icon { font-size: 1.5rem; }
+        .card-header-title { font-size: 1rem; font-weight: 600; margin: 0; }
+        .card-atouts .card-header-title { color: var(--vert); }
+        .card-dangers .card-header-title { color: var(--rouge); }
+        .card-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+        .card-list li { color: #e2e8f0; font-size: 0.9rem; line-height: 1.5; padding-left: 1.5rem; position: relative; }
+        .card-atouts .card-list li::before { content: "✓"; position: absolute; left: 0; color: var(--vert); }
+        .card-dangers .card-list li::before { content: "•"; position: absolute; left: 0; color: var(--rouge); }
+
+        .action-plan {
+            background: rgba(251,191,36,0.1);
+            border-radius: 16px; padding: 2rem; margin-bottom: 2rem;
+            border: 1px solid rgba(251,191,36,0.2);
+        }
+        .action-plan-title {
+            color: var(--or);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.4rem; margin-bottom: 1.5rem;
+            display: flex; align-items: center; gap: 0.75rem;
+        }
+        .action-item {
+            background: rgba(15,23,42,0.5);
+            border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem;
+        }
+        .action-item:last-child { margin-bottom: 0; }
+        .action-item-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+        .action-item-number {
+            width: 28px; height: 28px;
+            background: var(--or); color: var(--bleu-profond);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+        }
+        .action-item-title { color: var(--blanc); font-weight: 600; font-size: 1rem; }
+        .action-item-desc { color: #e2e8f0; font-size: 0.9rem; line-height: 1.6; padding-left: 2.75rem; }
+
+        .scores-card {
+            background: rgba(51,65,85,0.3);
+            border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;
+            border: 1px solid rgba(148,163,184,0.1);
+        }
+        .scores-title {
+            color: var(--gris-clair); font-size: 0.85rem;
+            text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1.25rem;
+        }
+        .score-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.875rem; }
+        .score-label { width: 120px; display: flex; align-items: center; gap: 0.5rem; }
+        .score-icon { font-size: 1.25rem; }
+        .score-name { color: #e2e8f0; font-size: 0.85rem; }
+        .score-bar { flex: 1; height: 10px; background: rgba(148,163,184,0.2); border-radius: 5px; overflow: hidden; }
+        .score-fill { height: 100%; border-radius: 5px; }
+        .score-value { color: var(--blanc); font-weight: 600; width: 45px; text-align: right; font-size: 0.9rem; }
+
+        /* ============================================================
+           CTA BENJAMIN — style Thermomètre
+        ============================================================ */
+        .cta-benjamin {
+            background: linear-gradient(135deg, rgba(255,107,53,0.12), rgba(255,107,53,0.04));
+            border-radius: 16px; padding: 24px; margin-bottom: 24px;
+            border: 1px solid rgba(255,107,53,0.2);
+        }
+        .cta-benjamin h3 {
+            color: #FF8A65; font-size: 16px; font-weight: 800;
+            margin-bottom: 14px; font-family: 'Playfair Display', serif;
+        }
+        .cta-offer {
+            background: rgba(0,0,0,0.15);
+            border-radius: 10px; padding: 13px; margin-bottom: 10px;
+        }
+        .cta-offer .co-title { color: var(--or); font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+        .cta-offer .co-desc { color: var(--text-secondary); font-size: 13px; line-height: 1.5; }
+        .cta-contact-btn {
+            display: inline-block; padding: 13px 36px; border-radius: 10px;
+            background: linear-gradient(135deg, #FF6B35, #F7931E);
+            color: #fff; font-size: 15px; font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 4px 20px rgba(255,107,53,0.3);
+            transition: transform 0.2s; margin-top: 14px;
+            font-family: 'DM Sans', sans-serif;
+        }
+        .cta-contact-btn:hover { transform: translateY(-2px); }
+
+        /* Boutons finaux */
+        .btn-row {
+            display: flex; gap: 12px; justify-content: center;
+            flex-wrap: wrap; margin: 28px 0 16px;
+        }
+        .btn-word {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 13px 28px; border-radius: 10px;
+            background: linear-gradient(135deg, #1e40af, #3b82f6);
+            color: #fff; font-size: 14px; font-weight: 700;
+            border: none; cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            box-shadow: 0 4px 16px rgba(37,99,235,0.3);
+            transition: transform 0.2s;
+        }
+        .btn-word:hover { transform: translateY(-2px); }
+        .btn-secondary {
+            display: inline-block; padding: 13px 24px; border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: transparent; color: var(--text-secondary);
+            font-size: 14px; font-family: 'DM Sans', sans-serif;
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.05); color: var(--text-primary); }
+
+        .final-message {
+            background: rgba(51,65,85,0.2);
+            border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem;
+            text-align: center;
+            border: 1px solid rgba(148,163,184,0.1);
+        }
+        .final-message p {
+            color: var(--gris-clair); font-size: 1rem; line-height: 1.8; margin: 0;
+            font-family: 'Crimson Text', Georgia, serif; font-style: italic;
+        }
+
+        .footer-note {
+            text-align: center; color: var(--text-muted);
+            font-size: 12px; margin-top: 16px; padding-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem 1rem; }
+            .question-text { font-size: 1.2rem; }
+            .resultats-title { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; }
+            .score-row { flex-wrap: wrap; }
+            .score-label { width: 100%; }
+            .btn-row { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO HEADER ===== -->
+    <div class="hero-header">
+        <span class="icon-hero">🧭</span>
+        <h1>Découvrez votre Patrimoine Managérial</h1>
+        <p class="hero-subtitle">Identifiez votre héritage de manager en 20 situations concrètes.<br>
+        <em>Basé sur le Chapitre 3 du livre « Management Régénératif »</em></p>
+    </div>
+
+    <div class="container">
+
+        <!-- ===== INTRO ===== -->
+        <div id="intro">
+            <p class="intro-desc" style="margin-top:2rem;">
+                Chaque manager porte en lui un héritage invisible — une boîte à outils mentale qui dicte ses réflexes, oriente ses décisions et façonne sa vision du leadership.<br><br>
+                En 20 situations concrètes, identifiez vos trois patrimoines dominants, découvrez comment ils interagissent, et repartez avec un plan d'action personnalisé.
+            </p>
+
+            <div class="stats-row">
+                <div class="stat-item"><div class="si-icon">🎭</div><div class="si-val">5 patrimoines</div><div class="si-sub">à identifier</div></div>
+                <div class="stat-item"><div class="si-icon">📋</div><div class="si-val">20 situations</div><div class="si-sub">concrètes</div></div>
+                <div class="stat-item"><div class="si-icon">⏱️</div><div class="si-val">10 minutes</div><div class="si-sub">de diagnostic</div></div>
+                <div class="stat-item"><div class="si-icon">🎯</div><div class="si-val">Plan d'action</div><div class="si-sub">personnalisé 30 j</div></div>
+            </div>
+
+            <div style="text-align:center;">
+                <button type="button" class="btn-start" onclick="demarrerQuiz()">Commencer le test →</button>
+                <p class="intro-footer-note" style="margin-top:1.2rem;">Issu du livre « Management Régénératif » de Benjamin Chaminade</p>
+            </div>
+        </div>
+
+        <!-- ===== QUIZ ===== -->
+        <div id="quiz">
+            <div class="progress" style="margin-top:2rem;">
+                <div class="progress-header">
+                    <span class="progress-text" id="progress-text">Situation 1 sur 20</span>
+                    <span class="progress-percent" id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            <div class="question-card">
+                <div class="question-tag" id="question-tag"></div>
+                <div class="question-text" id="question-text"></div>
+            </div>
+            <div class="answers" id="answers"></div>
+        </div>
+
+        <!-- ===== RÉSULTATS ===== -->
+        <div id="resultats"></div>
+
+    </div><!-- /container -->
+
+    <script>
+        // Données des situations (20 questions)
+        const situations = [
+            { id: 1, titre: "Projet stratégique urgent", contexte: "Votre équipe doit livrer un projet stratégique dans un délai serré", reponses: [
+                { code: "A", texte: "Je décompose le projet en tâches précises avec un planning détaillé et des responsabilités claires" },
+                { code: "B", texte: "J'organise un brainstorming pour mobiliser l'intelligence collective et créer l'adhésion" },
+                { code: "C", texte: "Je tisse des liens entre les différentes compétences pour créer une équipe soudée et complémentaire" },
+                { code: "D", texte: "Je communique la vision du projet pour inspirer l'équipe et lever les obstacles" },
+                { code: "E", texte: "J'analyse les compétences disponibles et j'adapte l'organisation selon les profils" }
+            ]},
+            { id: 2, titre: "Conflit entre collaborateurs", contexte: "Un conflit majeur éclate entre deux collaborateurs clés", reponses: [
+                { code: "A", texte: "J'analyse factuellement la situation et je tranche selon les procédures établies" },
+                { code: "B", texte: "J'organise une médiation pour comprendre les émotions en jeu et restaurer la relation" },
+                { code: "C", texte: "Je crée un cadre de dialogue itératif pour co-construire une solution acceptable" },
+                { code: "D", texte: "Je recadre le conflit dans la vision commune pour dépasser les ego" },
+                { code: "E", texte: "J'explore les causes profondes en tenant compte de l'histoire personnelle de chacun" }
+            ]},
+            { id: 3, titre: "Transformation digitale", contexte: "Votre département doit s'adapter à une transformation digitale majeure", reponses: [
+                { code: "A", texte: "Je planifie la transformation par étapes avec des indicateurs de suivi précis" },
+                { code: "B", texte: "J'accompagne les résistances au changement en travaillant sur les peurs et motivations" },
+                { code: "C", texte: "Je lance des expérimentations pilotes en connectant les early adopters aux plus réticents" },
+                { code: "D", texte: "Je porte une vision inspirante du futur pour mobiliser l'énergie collective" },
+                { code: "E", texte: "Je personnalise l'accompagnement selon les besoins spécifiques de chaque collaborateur" }
+            ]},
+            { id: 4, titre: "Collaborateur en difficulté", contexte: "Un collaborateur talentueux sous-performe depuis plusieurs semaines", reponses: [
+                { code: "A", texte: "J'identifie les écarts par rapport aux objectifs et je mets en place un plan d'action correctif" },
+                { code: "B", texte: "J'explore avec lui les causes personnelles ou relationnelles de cette baisse de performance" },
+                { code: "C", texte: "Je propose un fonctionnement en binôme pour le reconnecter au collectif et le remotiver" },
+                { code: "D", texte: "Je le reconnecte à sa mission et aux valeurs de l'équipe pour retrouver du sens" },
+                { code: "E", texte: "J'adapte temporairement ses missions à ses appétences pour relancer sa dynamique" }
+            ]},
+            { id: 5, titre: "Démarche RSE", contexte: "Votre organisation lance une démarche RSE ambitieuse", reponses: [
+                { code: "A", texte: "Je définis des objectifs chiffrés et des processus pour mesurer et piloter les progrès" },
+                { code: "B", texte: "Je sensibilise les équipes aux enjeux et je crée des espaces d'échange sur les valeurs" },
+                { code: "C", texte: "J'organise des ateliers collaboratifs pour tisser des ponts entre les initiatives individuelles" },
+                { code: "D", texte: "Je porte le changement en incarnant personnellement les nouveaux comportements" },
+                { code: "E", texte: "Je pars des motivations individuelles pour construire un engagement personnel de chacun" }
+            ]},
+            { id: 6, titre: "Nouvelle recrue à intégrer", contexte: "Un nouveau collaborateur rejoint votre équipe et doit être opérationnel rapidement", reponses: [
+                { code: "A", texte: "Je prépare un parcours d'intégration structuré avec des étapes claires et des livrables" },
+                { code: "B", texte: "J'organise des rencontres avec l'équipe pour créer des liens et un sentiment d'appartenance" },
+                { code: "C", texte: "Je l'intègre dans un réseau de mentors et de pairs pour accélérer son intégration sociale" },
+                { code: "D", texte: "Je lui présente la vision de l'équipe et ce qu'on attend de lui dans cette aventure" },
+                { code: "E", texte: "Je prends le temps de comprendre son profil pour adapter son parcours d'intégration" }
+            ]},
+            { id: 7, titre: "Budget réduit", contexte: "Vous devez réduire votre budget de 20% tout en maintenant les objectifs", reponses: [
+                { code: "A", texte: "J'analyse chaque poste de dépense et je priorise selon le ROI et les risques" },
+                { code: "B", texte: "Je consulte l'équipe pour comprendre leurs besoins essentiels et leurs inquiétudes" },
+                { code: "C", texte: "Je réunis l'équipe pour mutualiser les ressources et créer des synergies" },
+                { code: "D", texte: "Je présente cette contrainte comme un défi stimulant et une opportunité de réinvention" },
+                { code: "E", texte: "J'examine les situations individuelles pour protéger les ressources critiques pour chacun" }
+            ]},
+            { id: 8, titre: "Innovation demandée", contexte: "La direction vous demande de proposer des innovations pour votre service", reponses: [
+                { code: "A", texte: "Je benchmark les meilleures pratiques du marché et je structure une analyse comparative" },
+                { code: "B", texte: "Je crée un climat de confiance où chacun ose proposer des idées sans crainte du jugement" },
+                { code: "C", texte: "J'organise des sessions de cross-fertilisation en mélangeant les profils et les expertises" },
+                { code: "D", texte: "Je partage une vision ambitieuse qui ouvre le champ des possibles et libère la créativité" },
+                { code: "E", texte: "Je sollicite chaque collaborateur selon ses centres d'intérêt et expertises uniques" }
+            ]},
+            { id: 9, titre: "Réorganisation imposée", contexte: "Une réorganisation décidée par le siège bouleverse votre équipe", reponses: [
+                { code: "A", texte: "J'analyse les impacts, je clarifie les nouveaux processus et je redistribue les rôles" },
+                { code: "B", texte: "J'organise des temps d'échange pour permettre à chacun d'exprimer ses craintes" },
+                { code: "C", texte: "Je propose des groupes de travail transversaux pour recréer du lien dans la nouvelle structure" },
+                { code: "D", texte: "Je donne du sens à cette réorganisation en la reliant à une vision plus large" },
+                { code: "E", texte: "Je rencontre chaque collaborateur pour comprendre comment il vit ce changement" }
+            ]},
+            { id: 10, titre: "Démotivation générale", contexte: "Vous percevez une baisse de motivation générale dans votre équipe", reponses: [
+                { code: "A", texte: "Je mets en place des indicateurs pour objectiver la situation et identifier les causes" },
+                { code: "B", texte: "J'organise des entretiens individuels pour comprendre le ressenti de chacun" },
+                { code: "C", texte: "Je crée des rituels collectifs pour renforcer la cohésion et le sentiment d'appartenance" },
+                { code: "D", texte: "Je réaffirme le sens de notre mission et je célèbre les victoires récentes" },
+                { code: "E", texte: "Je cherche à remotiver chaque personne par des leviers adaptés à sa situation" }
+            ]},
+            { id: 11, titre: "Objectifs ambitieux", contexte: "Vos objectifs annuels sont revus à la hausse de manière significative", reponses: [
+                { code: "A", texte: "Je décline ces objectifs en sous-objectifs mesurables avec un plan d'action détaillé" },
+                { code: "B", texte: "Je prends le temps d'expliquer le contexte et de rassurer l'équipe sur sa capacité à réussir" },
+                { code: "C", texte: "Je mobilise l'équipe pour identifier ensemble les coopérations nécessaires" },
+                { code: "D", texte: "Je présente ces objectifs comme un défi excitant et une preuve de confiance envers l'équipe" },
+                { code: "E", texte: "J'adapte la contribution attendue de chacun en fonction de ses capacités actuelles" }
+            ]},
+            { id: 12, titre: "Feedback négatif", contexte: "Vous devez faire un feedback négatif à un collaborateur sur un travail insuffisant", reponses: [
+                { code: "A", texte: "Je prépare des faits précis et des exemples concrets pour étayer mon feedback" },
+                { code: "B", texte: "Je crée un cadre bienveillant et je commence par reconnaître ses qualités" },
+                { code: "C", texte: "Je propose un échange ouvert et j'implique ses pairs pour l'aider à progresser" },
+                { code: "D", texte: "Je relie ce feedback à son potentiel et à ce que j'attends de lui pour grandir" },
+                { code: "E", texte: "J'adapte ma manière de communiquer à sa personnalité et sa sensibilité" }
+            ]},
+            { id: 13, titre: "Télétravail à organiser", contexte: "Vous devez définir les règles de télétravail pour votre équipe", reponses: [
+                { code: "A", texte: "Je définis un cadre clair avec des règles précises sur les jours, horaires et livrables" },
+                { code: "B", texte: "Je m'assure que les règles préservent le lien social et le bien-être de chacun" },
+                { code: "C", texte: "Je co-construis les règles avec l'équipe en veillant à maintenir les connexions entre tous" },
+                { code: "D", texte: "Je définis les principes directeurs et je fais confiance à l'équipe pour s'organiser" },
+                { code: "E", texte: "J'adapte les règles aux contraintes personnelles et aux métiers de chacun" }
+            ]},
+            { id: 14, titre: "Promotion interne", contexte: "Vous devez choisir un collaborateur pour une promotion parmi plusieurs candidats", reponses: [
+                { code: "A", texte: "J'établis une grille de critères objectifs et je compare les candidats méthodiquement" },
+                { code: "B", texte: "J'évalue leur capacité à créer de bonnes relations et à accompagner les autres" },
+                { code: "C", texte: "J'observe leur capacité à créer des ponts entre les personnes et les équipes" },
+                { code: "D", texte: "Je cherche celui qui incarne le mieux les valeurs et la vision de l'équipe" },
+                { code: "E", texte: "J'analyse le parcours et le potentiel unique de chaque candidat" }
+            ]},
+            { id: 15, titre: "Crise majeure", contexte: "Une crise grave impacte votre activité et nécessite une réaction immédiate", reponses: [
+                { code: "A", texte: "Je mets en place une cellule de crise avec un processus de décision clair" },
+                { code: "B", texte: "Je rassure d'abord l'équipe et je m'assure que chacun se sent soutenu" },
+                { code: "C", texte: "Je mobilise rapidement mon réseau interne et externe pour trouver des solutions" },
+                { code: "D", texte: "Je prends le lead visiblement et je communique avec assurance pour guider l'équipe" },
+                { code: "E", texte: "J'identifie les forces de chacun pour constituer la meilleure équipe de crise" }
+            ]},
+            { id: 16, titre: "Silos à casser", contexte: "Deux équipes de votre département travaillent en silos et ne communiquent pas", reponses: [
+                { code: "A", texte: "Je mets en place des processus formels de coordination et des points de synchronisation" },
+                { code: "B", texte: "J'organise des moments informels pour que les gens apprennent à se connaître" },
+                { code: "C", texte: "Je crée des projets transverses qui nécessitent une collaboration étroite entre les équipes" },
+                { code: "D", texte: "Je construis une vision commune qui dépasse les frontières des équipes" },
+                { code: "E", texte: "J'identifie les personnalités-ponts et je les responsabilise sur la transversalité" }
+            ]},
+            { id: 17, titre: "Talent à retenir", contexte: "Un collaborateur clé vous annonce qu'il envisage de partir pour une opportunité externe", reponses: [
+                { code: "A", texte: "J'analyse objectivement ce que nous pouvons offrir versus l'opportunité externe" },
+                { code: "B", texte: "J'explore ses motivations profondes et ce qui lui manque dans son poste actuel" },
+                { code: "C", texte: "Je lui propose de nouveaux rôles de coordination ou de mentorat pour enrichir son poste" },
+                { code: "D", texte: "Je lui rappelle la vision du projet et la place unique qu'il y occupe" },
+                { code: "E", texte: "Je construis avec lui un parcours sur-mesure qui répond à ses aspirations" }
+            ]},
+            { id: 18, titre: "Projet transverse", contexte: "On vous confie le pilotage d'un projet impliquant plusieurs départements", reponses: [
+                { code: "A", texte: "Je définis une gouvernance claire avec des rôles, responsabilités et jalons précis" },
+                { code: "B", texte: "Je prends le temps de rencontrer chaque partie prenante pour comprendre ses enjeux" },
+                { code: "C", texte: "Je crée une équipe projet mixte et j'installe des rituels de collaboration" },
+                { code: "D", texte: "Je fédère les équipes autour d'une ambition commune qui transcende les intérêts particuliers" },
+                { code: "E", texte: "J'adapte mon approche à la culture et aux contraintes de chaque département" }
+            ]},
+            { id: 19, titre: "Montée en compétences", contexte: "Vous devez faire monter en compétences votre équipe sur un nouveau domaine", reponses: [
+                { code: "A", texte: "Je construis un plan de formation structuré avec des objectifs et des évaluations" },
+                { code: "B", texte: "Je crée un environnement sécurisant où l'erreur est permise et source d'apprentissage" },
+                { code: "C", texte: "Je mets en place du co-développement et de l'apprentissage entre pairs" },
+                { code: "D", texte: "Je donne du sens à cette montée en compétences en la reliant à notre ambition" },
+                { code: "E", texte: "J'identifie le style d'apprentissage de chacun et je personnalise les parcours" }
+            ]},
+            { id: 20, titre: "Équipe à distance", contexte: "Vous managez une équipe dispersée géographiquement sur plusieurs sites", reponses: [
+                { code: "A", texte: "Je mets en place des outils et processus pour assurer le suivi et la coordination" },
+                { code: "B", texte: "Je multiplie les contacts individuels pour maintenir le lien humain malgré la distance" },
+                { code: "C", texte: "Je crée des binômes inter-sites et des rituels qui connectent les personnes entre elles" },
+                { code: "D", texte: "Je renforce la culture commune et les valeurs partagées pour transcender la distance" },
+                { code: "E", texte: "J'adapte mon management à la situation particulière de chaque site et chaque personne" }
+            ]}
+        ];
+
+        const patrimoines = {
+            A: { nom: "L'Ingénieur", sousTitre: "L'efficacité par la méthode", couleur: "#2563eb", gradient: "linear-gradient(135deg, #1e40af 0%, #3b82f6 100%)", icone: "⚙️",
+                adn: "Vous héritez d'une longue tradition de management scientifique : celle qui croit que toute complexité peut être décomposée, planifiée, optimisée. Ce n'est pas une rigidité — c'est une intelligence de l'architecture. Là où d'autres voient du chaos, vous percevez un système mal conçu qu'il suffit de corriger. Votre force réside dans votre capacité à transformer l'incertitude en plan d'action, la panique en jalons, l'abstraction en livrable. Vos équipes vous font confiance parce qu'elles savent qu'avec vous, les engagements sont tenus, les rôles sont clairs, et les problèmes ont une solution — ou au moins une méthode pour en trouver une. Votre risque, c'est de croire que tout peut être résolu par une meilleure organisation, alors que certains problèmes réclament une conversation, une émotion entendue, ou simplement du temps.",
+                atouts: ["Clarté exemplaire dans la définition des rôles et des responsabilités", "Capacité à tenir des engagements complexes sous pression", "Excellence dans la gestion de projet, la planification et la priorisation", "Talent pour identifier les dysfonctionnements systémiques et les corriger méthodiquement", "Fiabilité perçue qui rassure les équipes et la hiérarchie en période de turbulences"],
+                dangers: ["Tendance à traiter les résistances humaines comme des bugs à corriger plutôt que des signaux à écouter", "Difficulté réelle avec l'incertitude durable et l'ambiguïté stratégique", "Risque de sur-procédure qui étouffe l'initiative et décourage les profils créatifs", "Impatience face aux « irrationnels » qui prennent des décisions à l'instinct ou à l'émotion", "Surinvestissement dans les outils de suivi au détriment du dialogue de proximité"],
+                action: "Cette semaine, choisissez une réunion de suivi récurrente et remplacez-la par une conversation individuelle de 20 minutes sans ordre du jour fixe. Observez ce qui remonte que vos tableaux de bord ne capturent pas.",
+                plan90: {
+                    m1: { titre: "Mois 1 — Auditer votre architecture managériale", semaines: [
+                        { s: "Semaine 1", t: "Cartographier vos processus clés", d: "Listez les 5 processus que vous utilisez le plus souvent. Pour chacun, demandez à deux collaborateurs s'ils les trouvent utiles ou contraignants. Notez leurs verbatims sans défendre." },
+                        { s: "Semaine 2", t: "Localiser vos angles morts humains", d: "Identifiez un collaborateur dont vous ne connaissez pas les motivations profondes. Organisez un déjeuner informel — sans objectif de performance — et laissez la conversation aller où elle va." },
+                        { s: "Semaine 3", t: "Tester la délégation réelle", d: "Choisissez une tâche que vous faites encore vous-même par habitude. Déléguez-la entièrement, en résistant à l'envie de vérifier à mi-parcours. Observez le résultat sans corriger en temps réel." },
+                        { s: "Semaine 4", t: "Bilan d'architecture", d: "Quels processus ont créé de la valeur cette période ? Lesquels ont freiné ? Engagez votre équipe à supprimer collectivement une procédure inutile. Créez un précédent." }
+                    ]},
+                    m2: { titre: "Mois 2 — Développer votre intelligence relationnelle", semaines: [
+                        { s: "Semaine 5", t: "Introduire des rituels humains", d: "Ajoutez 10 minutes de temps informel en début de votre réunion d'équipe hebdomadaire. Pas de brise-glace artificiel : juste une question simple — comment vous sentez-vous en ce moment ?" },
+                        { s: "Semaine 6", t: "Activer votre deuxième patrimoine", d: "Identifiez une situation cette semaine où votre réflexe serait de créer un process. Faites délibérément l'inverse : organisez une réflexion collective ou un dialogue bilatéral." },
+                        { s: "Semaine 7", t: "Feedback à 360°", d: "Demandez à trois collaborateurs un feedback sincère sur votre style de management. Posez une seule question : dans quel domaine m'arrêter de faire quelque chose vous aiderait ?" },
+                        { s: "Semaine 8", t: "Expérimenter l'incertitude assumée", d: "Face à une décision cette semaine, résistez à votre besoin de tout analyser avant d'agir. Lancez une expérimentation rapide avec un critère d'arrêt clair, et acceptez d'apprendre en marchant." }
+                    ]},
+                    m3: { titre: "Mois 3 — Intégrer et transmettre", semaines: [
+                        { s: "Semaine 9", t: "Co-construire un processus", d: "Plutôt que de concevoir seul votre prochain cadre de travail, organisez un atelier de 2 heures avec votre équipe. Votre rôle : faciliter, pas décider." },
+                        { s: "Semaine 10", t: "Documenter vos apprentissages humains", d: "Tenez pendant 5 jours un journal de vos interactions managériales. Notez ce qui a bien fonctionné hors de vos processus habituels. Quels signaux avez-vous appris à lire ?" },
+                        { s: "Semaine 11", t: "Créer un système adaptatif", d: "Redesignez votre framework de suivi pour intégrer des indicateurs qualitatifs : niveau d'énergie perçu, qualité des relations inter-équipes, initiative spontanée. Le chiffre n'est pas tout." },
+                        { s: "Semaine 12", t: "Célébrer et projeter", d: "Organisez un moment de bilan collectif sur ces 90 jours. Montrez votre propre évolution avec humilité. Demandez à votre équipe comment elle souhaite fonctionner dans les 90 prochains jours." }
+                    ]}
+                },
+                synergie: {
+                    B: { nom: "L'Architecte Humain", signature: "Il bâtit des structures où les gens grandissent.", texte: "Ensemble, vous ne gérez plus des ressources, vous cultivez des personnes dans un cadre qui leur donne confiance. L'Ingénieur crée la lisibilité, l'Humaniste crée la sécurité : résultat, vos collaborateurs savent où ils vont et se sentent soutenus pour y aller. Votre duo rend l'organisation à la fois prévisible et bienveillante — une combinaison rare qui fidélise les talents exigeants." },
+                    C: { nom: "Le Bâtisseur de Réseaux", signature: "Il construit des ponts qui durent.", texte: "Vos méthodes deviennent des rails sur lesquels la collaboration peut circuler sans friction. Le Tisserand apporte les connexions, l'Ingénieur leur donne de la pérennité. Sans vous, les réseaux s'étiolent. Sans lui, vos process tournent dans le vide. Ensemble, vous transformez des silos en écosystème structuré, capable de fonctionner même en votre absence." },
+                    D: { nom: "Le Stratège Exécutant", signature: "Il transforme les grandes idées en réalités concrètes.", texte: "Le Leader rêve à grande échelle, vous construisez l'escalier qui y mène. Sans vous, la vision reste une belle intention. Avec vous, elle devient un plan, un calendrier, des jalons. Attention à ne pas étouffer l'inspiration dans vos process : laissez le Leader itérer, et intervenez avec vos outils au bon moment — quand l'idée est mûre, pas avant." },
+                    E: { nom: "Le Système Vivant", signature: "Il crée des cadres qui s'adaptent à chaque individu.", texte: "Vous apportez la structure, l'Artisan apporte la personnalisation. Ensemble, vous inventez des process suffisamment solides pour tenir à l'échelle et suffisamment souples pour ne pas briser les individualités. C'est le saint-graal du management : équitable sans être uniforme, rigoureux sans être rigide." }
+                }
+            },
+            B: { nom: "L'Humaniste", sousTitre: "La performance par l'épanouissement", couleur: "#059669", gradient: "linear-gradient(135deg, #047857 0%, #10b981 100%)", icone: "💚",
+                adn: "Vous portez en vous l'héritage des managers qui ont compris, parfois à leurs dépens, que la performance durable ne se décrète pas — elle se cultive. Vous savez que derrière chaque chiffre manqué, il y a une personne qui n'a pas été entendue, accompagnée ou reconnue à temps. Cette conviction n'est pas naïve : elle est votre avantage concurrentiel. Dans un monde où 7 salariés sur 10 se disent désengagés au travail, votre capacité à créer des environnements où les gens se sentent vus et valorisés est une compétence rare et précieuse. Votre risque, c'est de confondre bienveillance et indulgence, et de retarder des conversations difficiles qui finissent par coûter bien plus cher à tout le monde — y compris à ceux que vous voulez protéger.",
+                atouts: ["Intelligence émotionnelle exceptionnelle qui désamorce les conflits avant qu'ils n'explosent", "Capacité à révéler les potentiels cachés que les managers rationnels n'auraient pas vus", "Talent naturel pour créer la cohésion d'équipe sans recours à des team-buildings artificiels", "Excellence dans l'accompagnement des transitions humaines : arrivées, départs, réorganisations", "Écoute active qui génère une loyauté durable chez vos collaborateurs"],
+                dangers: ["Difficulté à tenir une position ferme face à un collaborateur manipulateur ou toxique", "Tendance à différer les décisions difficiles pour préserver l'harmonie à court terme", "Risque de burn-out par absorption excessive des émotions et des problèmes des autres", "Perception parfois négative de votre bienveillance par la hiérarchie qui attend de la rigueur", "Manque de lisibilité sur vos critères de décision quand ils sont principalement intuitifs"],
+                action: "Cette semaine, identifiez une décision que vous avez retardée par peur de blesser quelqu'un. Prenez-la et communiquez-la avec la même qualité d'attention que vous mettez dans vos moments de soutien.",
+                plan90: {
+                    m1: { titre: "Mois 1 — Renforcer votre impact sans vous épuiser", semaines: [
+                        { s: "Semaine 1", t: "Cartographier votre capital relationnel", d: "Listez les 8 collaborateurs avec qui vous avez eu des échanges significatifs le mois dernier. Pour chacun, notez : avez-vous surtout donné ou reçu ? Identifiez vos déséquilibres." },
+                        { s: "Semaine 2", t: "Installer une limite protectrice", d: "Choisissez une limite claire que vous n'avez pas encore posée (disponibilité en soirée, décisions prises à leur place). Formulez-la bienveillamment cette semaine, et tenez-la." },
+                        { s: "Semaine 3", t: "Pratiquer la bienveillance exigeante", d: "Identifiez un collaborateur en sous-performance. Ayez avec lui une conversation directe sur les attentes, sans ménagements excessifs, mais avec toute votre attention pour la relation." },
+                        { s: "Semaine 4", t: "Protéger votre propre énergie", d: "Planifiez chaque jour de cette semaine 30 minutes sans disponibilité pour les autres. Espace de récupération, de réflexion, ou simplement de silence. Votre équipe a besoin que vous doriez." }
+                    ]},
+                    m2: { titre: "Mois 2 — Développer votre crédibilité opérationnelle", semaines: [
+                        { s: "Semaine 5", t: "Apprendre le langage des résultats", d: "Pour chaque initiative humaine que vous portez, trouvez un indicateur mesurable qui en démontre la valeur. La fidélisation, l'absentéisme, le temps d'intégration : transformez vos convictions en données." },
+                        { s: "Semaine 6", t: "Activer votre deuxième patrimoine", d: "Utilisez délibérément les outils de votre second patrimoine dans une situation concrète. Structurez, connectez, ou inspirez selon ce que révèle votre radar." },
+                        { s: "Semaine 7", t: "Décider sans consensus", d: "Cette semaine, prenez une décision sans consulter tout le monde. Expliquez-la ensuite avec soin, mais assumez d'avoir tranché seul. Observez ce que cela libère dans votre équipe." },
+                        { s: "Semaine 8", t: "Développer votre leadership visible", d: "Prenez la parole dans un espace où vous êtes habituellement en retrait. Réunion de direction, présentation client, codir. Votre perspective humaine y a toute sa place." }
+                    ]},
+                    m3: { titre: "Mois 3 — Institutionnaliser l'humain dans vos pratiques", semaines: [
+                        { s: "Semaine 9", t: "Créer des rituels d'équipe pérennes", d: "Formalisez deux rituels d'équipe qui survivront à votre départ : une revue de bien-être mensuelle et un moment de reconnaissance collectif. Documentez leur format pour les transmettre." },
+                        { s: "Semaine 10", t: "Former un pair à votre approche", d: "Identifiez un manager junior. Passez deux heures à lui transmettre votre méthode d'entretien individuel. L'humain se multiplie quand il s'enseigne." },
+                        { s: "Semaine 11", t: "Mesurer l'impact de vos 90 jours", d: "Comparez le niveau d'engagement perçu de votre équipe avant et après cette période. Utilisez un format simple : 3 questions anonymes, 5 minutes, résultats partagés collectivement." },
+                        { s: "Semaine 12", t: "Célébrer et projeter", d: "Organisez un moment symbolique de clôture de cette période. Nommez ce que l'équipe a accompli ensemble, ce que vous avez appris sur vous-même, et ce que vous choisissez de cultiver dans les 90 prochains jours." }
+                    ]}
+                },
+                synergie: {
+                    A: { nom: "L'Architecte Humain", signature: "Il bâtit des structures où les gens grandissent.", texte: "Vous apportez la chaleur, l'Ingénieur apporte la lisibilité. Ensemble, vous créez un environnement où les collaborateurs savent exactement ce qu'on attend d'eux — et se sentent suffisamment en sécurité pour oser. Ce duo est celui qui retient les talents exigeants : ceux qui veulent de l'autonomie dans un cadre clair et un management qui les voit comme des personnes." },
+                    C: { nom: "La Communauté Vivante", signature: "Il crée des liens qui nourrissent.", texte: "Votre empathie et le talent du Tisserand à tisser des réseaux créent ensemble des équipes où les gens se sentent appartenir à quelque chose de plus grand qu'eux-mêmes. Vous portez le lien émotionnel, il porte le lien fonctionnel. La combinaison produit des communautés résilientes qui se soutiennent dans les moments difficiles sans que vous ayez à tout porter seul." },
+                    D: { nom: "Le Leader Bienveillant", signature: "Il inspire sans écraser.", texte: "Vous êtes le garde-fou indispensable de tout Leader charismatique : celui qui lui rappelle que derrière chaque chiffre, il y a un prénom. Ensemble, vous créez un leadership qui mobilise les équipes sans les épuiser. Le Leader fixe l'horizon, vous vous assurez que personne n'est laissé au bord du chemin." },
+                    E: { nom: "Le Révélateur de Talents", signature: "Il voit ce que les autres ignorent.", texte: "Vous deux formez le duo de la connaissance intime. L'Humaniste comprend l'état émotionnel, l'Artisan comprend les aspirations individuelles. Ensemble, vous construisez des parcours de développement qui révèlent des talents que l'organisation n'aurait jamais su qu'elle possédait." }
+                }
+            },
+            C: { nom: "Le Tisserand", sousTitre: "La force par les liens", couleur: "#7c3aed", gradient: "linear-gradient(135deg, #6d28d9 0%, #a78bfa 100%)", icone: "🕸️",
+                adn: "Vous portez l'héritage des grands connecteurs de l'histoire : ceux qui comprennent intuitivement que la valeur ne réside pas dans les nœuds du réseau, mais dans les fils qui les relient. Dans une organisation, vous voyez ce que les organigrammes ne montrent pas : qui parle à qui, qui évite qui, où l'information se perd, où une collaboration improbable pourrait créer quelque chose d'extraordinaire. Votre superpouvoir est de faire exister l'intelligence collective là où chacun, pris isolément, n'aurait produit qu'une fraction de son potentiel. Votre risque, c'est de tisser pour tisser — de créer des connexions qui vous fatiguent sans qu'aucune ne produise de résultat tangible. Le meilleur tisserand sait aussi couper les fils qui ne servent à rien.",
+                atouts: ["Vision systémique et capacité à voir les connexions invisibles dans une organisation", "Talent naturel pour faire émerger l'intelligence collective dans des situations complexes", "Excellence dans l'animation de réseaux, de communautés de pratique et de projets transverses", "Capacité rare à transformer des silos en écosystèmes de collaboration spontanée", "Réseau personnel dense et diversifié qui devient une ressource pour toute l'organisation"],
+                dangers: ["Risque de multiplier les connexions sans créer de valeur mesurable — le busy-networking", "Tendance à la dispersion : trop de projets en parallèle, aucun mené jusqu'au bout", "Difficulté à trancher quand le consensus n'émerge pas naturellement du collectif", "Épuisement progressif à force d'être l'interface obligatoire entre toutes les parties", "Fragilité du système si vous partez : les liens s'évaporent avec vous"],
+                action: "Cette semaine, identifiez deux personnes dans votre organisation qui gagneraient à se connaître. Organisez leur rencontre. Et cette fois, ne restez pas — laissez le lien vivre sans vous.",
+                plan90: {
+                    m1: { titre: "Mois 1 — Cartographier et qualifier votre réseau", semaines: [
+                        { s: "Semaine 1", t: "Auditer vos connexions existantes", d: "Listez les 15 personnes avec qui vous collaborez régulièrement. Classez-les en trois catégories : connexions qui créent de la valeur, connexions de maintien, connexions qui consomment votre énergie sans retour. Agissez en conséquence." },
+                        { s: "Semaine 2", t: "Identifier les trous dans la toile", d: "Repérez deux silos dans votre organisation qui ne communiquent pas et dont la connexion créerait une valeur évidente. Préparez une stratégie pour les faire se rencontrer." },
+                        { s: "Semaine 3", t: "Créer une première connexion stratégique", d: "Organisez la rencontre entre ces deux silos. Préparez un contexte commun — un problème partagé, un objectif commun — qui justifie leur collaboration. Puis retirez-vous." },
+                        { s: "Semaine 4", t: "Mesurer vos connexions passées", d: "Parmi les connexions que vous avez créées dans les 6 derniers mois, lesquelles ont produit quelque chose de concret ? Tirez-en vos critères de sélection future." }
+                    ]},
+                    m2: { titre: "Mois 2 — Renforcer la profondeur et la durabilité", semaines: [
+                        { s: "Semaine 5", t: "Passer de la largeur à la profondeur", d: "Choisissez 3 relations clés dans votre réseau que vous avez négligées en surface. Investissez-y du temps de qualité cette semaine : pas un café vite expédié, une vraie conversation." },
+                        { s: "Semaine 6", t: "Activer votre deuxième patrimoine", d: "Utilisez les outils de votre second patrimoine pour structurer ou enrichir une collaboration existante. Si vous êtes Tisserand-Ingénieur, formalisez un rituel de collaboration. Si Tisserand-Leader, donnez une vision à votre réseau." },
+                        { s: "Semaine 7", t: "Installer un rituel de collaboration pérenne", d: "Créez un format de rencontre régulier entre deux équipes que vous avez connectées. Documentez le rituel pour qu'il fonctionne sans votre présence obligatoire dans 3 mois." },
+                        { s: "Semaine 8", t: "Apprendre à décider", d: "Identifiez une décision collective qui traine depuis trop longtemps. Cette semaine, clarifiez qui décide réellement, facilitez une convergence, et acceptez qu'un consensus parfait ne soit pas toujours possible." }
+                    ]},
+                    m3: { titre: "Mois 3 — Institutionnaliser et transmettre", semaines: [
+                        { s: "Semaine 9", t: "Rendre votre réseau indépendant de vous", d: "Identifiez deux personnes capables de devenir des noeuds du réseau à votre place. Confiez-leur une connexion à entretenir. Observez si le tissu tient sans vous." },
+                        { s: "Semaine 10", t: "Documenter votre cartographie relationnelle", d: "Créez une carte visuelle des connexions clés de votre organisation. Partagez-la avec votre équipe. Transformez votre connaissance implicite en intelligence collective explicite." },
+                        { s: "Semaine 11", t: "Évaluer l'impact de vos liens", d: "Pour chaque projet transverse que vous avez facilité, mesurez un indicateur de résultat. La valeur de votre travail doit être visible, sinon elle restera invisible aux yeux de votre organisation." },
+                        { s: "Semaine 12", t: "Célébrer et projeter", d: "Réunissez les personnes que vous avez connectées et qui ont créé ensemble quelque chose de valeur. Nommez ce qui a émergé. Votre rôle n'était pas dans le résultat, mais dans la possibilité que vous avez créée." }
+                    ]}
+                },
+                synergie: {
+                    A: { nom: "Le Réseau Structuré", signature: "Il crée des collaborations qui durent.", texte: "Vous tissez, l'Ingénieur bâtit les fondations. Ensemble, vous transformez les connexions informelles en coopérations formalisées, capables de survivre aux réorganisations et aux départs. Vos réseaux acquièrent une solidité institutionnelle. L'organisation n'a plus besoin que vous soyez là pour que la collaboration continue." },
+                    B: { nom: "La Communauté Vivante", signature: "Il crée des liens qui nourrissent.", texte: "L'Humaniste apporte la profondeur émotionnelle aux connexions que vous créez. Sans lui, vos réseaux risquent de rester fonctionnels sans être chaleureux. Ensemble, vous construisez des communautés où les gens ne se réunissent pas seulement pour travailler — ils se retrouvent parce qu'ils appartiennent à quelque chose qui les dépasse." },
+                    D: { nom: "Le Mouvement Collectif", signature: "Il transforme une vision en élan partagé.", texte: "Vous êtes l'amplificateur naturel du Leader. Là où il émet une vision, vous la propagez à travers votre réseau de façon organique et authentique. Les mouvements les plus puissants ne viennent pas d'un seul discours : ils se répandent de nœud en nœud, portés par des tisserands convaincus." },
+                    E: { nom: "L'Orchestre des Singularités", signature: "Il met la bonne personne au bon endroit.", texte: "Vous savez qui connecter, l'Artisan sait comment. Ensemble, vous orchestrez des rencontres sur-mesure qui changent les trajectoires. Vous opérez à l'échelle du système, lui à l'échelle de la personne. La combinaison produit des équipes où chacun trouve sa place exacte et contribue à pleine puissance." }
+                }
+            },
+            D: { nom: "Le Leader", sousTitre: "La transformation par l'inspiration", couleur: "#dc2626", gradient: "linear-gradient(135deg, #b91c1c 0%, #f87171 100%)", icone: "🔥",
+                adn: "Vous portez l'héritage de ceux qui ont changé le cours des choses non pas parce qu'ils avaient le plus de ressources ou le meilleur plan, mais parce qu'ils ont su faire croire à d'autres que quelque chose de différent était possible. Votre charisme n'est pas une posture — c'est une conviction profonde qui, lorsqu'elle est authentique, devient contagieuse. Vos équipes vous suivent non par obligation mais par adhésion : elles croient en ce que vous défendez. Votre force est de transformer des objectifs en aventures collectives, des contraintes en défis stimulants, des transitions en opportunités. Votre risque est de vous perdre dans la vision au point d'oublier l'opérationnel, de vouloir inspirer tout le monde sans voir que certains ont d'abord besoin d'être rassurés, entendus, ou simplement guidés dans leur quotidien.",
+                atouts: ["Charisme naturel qui donne envie de se dépasser et de contribuer à quelque chose de grand", "Vision stratégique claire qui donne du sens dans l'incertitude", "Talent exceptionnel pour mobiliser l'énergie collective et créer un sentiment de mission partagée", "Excellence dans la conduite du changement : vous transformez la résistance en élan", "Capacité à attirer et retenir des talents qui veulent être partie d'une aventure ambitieuse"],
+                dangers: ["Risque de 'gourou-isation' : l'équipe attend vos décisions au lieu de développer son autonomie", "Difficultés chroniques avec les aspects opérationnels, les détails et les contraintes quotidiennes", "Tendance à sous-estimer les résistances pratiques en croyant que la vision suffit à tout résoudre", "Perception de déconnexion du réel qui érode votre crédibilité auprès des équipes terrain", "Dépendance du collectif à votre présence : que se passe-t-il quand vous n'êtes plus là ?"],
+                action: "Cette semaine, annulez une réunion où vous deviez prendre la parole et passez ce temps à observer le travail réel de votre équipe. Écoutez sans intervenir. Notez ce que la réalité opérationnelle vous apprend.",
+                plan90: {
+                    m1: { titre: "Mois 1 — Ancrer votre vision dans le réel", semaines: [
+                        { s: "Semaine 1", t: "Tester la lisibilité de votre vision", d: "Demandez à 5 collaborateurs différents de reformuler en 2 phrases votre vision de l'équipe. Comparez leurs réponses à ce que vous croyez avoir communiqué. Les écarts sont votre plan de travail." },
+                        { s: "Semaine 2", t: "Passer une journée dans les tranchées", d: "Choisissez un collaborateur junior et accompagnez-le dans son travail quotidien pendant une demi-journée complète. Sans agenda. Sans téléphone. Juste observation et questions." },
+                        { s: "Semaine 3", t: "Développer votre écoute des résistances", d: "Identifiez les 3 personnes qui expriment le plus de doutes face à votre vision. Organisez avec chacune un entretien individuel. Votre seul objectif : comprendre ce qu'ils voient que vous ne voyez pas." },
+                        { s: "Semaine 4", t: "Traduire la vision en gestes concrets", d: "Pour chaque grande ambition que vous portez, définissez une action observable que vous pouvez faire vous-même cette semaine. La vision qui ne se voit pas dans les comportements quotidiens reste une belle intention." }
+                    ]},
+                    m2: { titre: "Mois 2 — Construire un leadership qui se passe de vous", semaines: [
+                        { s: "Semaine 5", t: "Déléguer une décision stratégique", d: "Choisissez une décision que vous prenez habituellement seul et confiez-la à un membre de votre équipe, avec un cadre et un niveau d'autonomie clairs. Observez comment il s'en empare." },
+                        { s: "Semaine 6", t: "Activer votre deuxième patrimoine", d: "Utilisez les outils de votre second patrimoine pour renforcer une dimension que votre leadership néglige. Structurez, connectez, personnalisez — selon ce que votre radar indique." },
+                        { s: "Semaine 7", t: "Créer des leaders dans votre sillage", d: "Identifiez deux personnes dans votre équipe qui ont un potentiel de leadership non activé. Confiez-leur chacune une mission qui leur demande d'inspirer les autres. Accompagnez-les, mais ne prenez pas leur place." },
+                        { s: "Semaine 8", t: "Tester votre absence", d: "Manquez délibérément une réunion importante et observez ce qui se passe. Est-ce que l'équipe décide seule ? Est-ce qu'elle vous attend ? La réponse vous dit où en est votre work in progress." }
+                    ]},
+                    m3: { titre: "Mois 3 — Inscrire votre leadership dans la durée", semaines: [
+                        { s: "Semaine 9", t: "Documenter votre vision pour qu'elle survive", d: "Rédigez un document d'une page qui formule votre vision, vos valeurs et vos principes de management non négociables. Partagez-le avec votre équipe. Demandez-leur d'en faire de même pour eux-mêmes." },
+                        { s: "Semaine 10", t: "Mesurer l'autonomie collective", d: "Listez les 10 décisions prises par votre équipe le mois dernier. Combien l'ont été sans vous solliciter ? C'est votre indicateur de leadership systémique." },
+                        { s: "Semaine 11", t: "Reconnaître vos angle morts opérationnels", d: "Avec votre équipe, identifiez les 3 domaines où votre leadership crée des dépendances involontaires. Pour chacun, définissez ensemble un plan de transfert de responsabilité." },
+                        { s: "Semaine 12", t: "Célébrer et projeter", d: "Organisez un moment de vision collective pour les 90 prochains jours. Mais cette fois, c'est votre équipe qui construit la vision — vous ne faites que l'ouvrir et la clore. Observez ce qu'elle crée sans vous." }
+                    ]}
+                },
+                synergie: {
+                    A: { nom: "Le Stratège Exécutant", signature: "Il transforme les grandes idées en réalités concrètes.", texte: "L'Ingénieur est votre traducteur indispensable : il prend votre vision et la rend exécutable sans en trahir l'ambition. Sans lui, vos idées restent dans les étoiles. Avec lui, elles deviennent des roadmaps. Apprenez à lui faire confiance sur le comment — et il vous libérera pour vous concentrer sur le pourquoi." },
+                    B: { nom: "Le Leader Bienveillant", signature: "Il inspire sans écraser.", texte: "L'Humaniste est votre ancre dans le réel humain. Il vous rappelle que derrière vos ambitions, il y a des personnes avec des peurs, des familles, des limites. Ensemble, vous incarnez le leadership que les nouvelles générations recherchent : inspirant et attentif, visionnaire et présent." },
+                    C: { nom: "Le Mouvement Collectif", signature: "Il transforme une vision en élan partagé.", texte: "Le Tisserand est votre meilleur propagateur. Vous émettez, il amplifie — de nœud en nœud, votre vision se répand organiquement dans l'organisation. Ensemble, vous ne gérez pas un changement, vous créez un mouvement. Et les mouvements, contrairement aux projets, ont la vie dure." },
+                    E: { nom: "Le Leadership Sur-Mesure", signature: "Il inspire chacun à sa façon.", texte: "L'Artisan vous aide à sortir du leadership de masse pour entrer dans le leadership personnalisé. Votre vision reste universelle, mais la façon dont elle touche chaque collaborateur devient unique. Vous fixez le cap commun, l'Artisan s'assure que chacun y trouve sa propre étoile polaire." }
+                }
+            },
+            E: { nom: "L'Artisan", sousTitre: "La personnalisation par l'attention", couleur: "#d97706", gradient: "linear-gradient(135deg, #b45309 0%, #fbbf24 100%)", icone: "✨",
+                adn: "Vous portez l'héritage des grands artisans du management : ceux qui refusent le prêt-à-porter et insistent que chaque collaborateur mérite un management taillé à sa mesure. Là où d'autres voient une équipe, vous voyez huit personnes différentes avec huit histoires, huit motivations, huit façons d'apprendre et de contribuer. Cette attention au grain fin de l'individu est votre avantage compétitif : vous savez mobiliser des profils que les autres managers auraient abandonné, révéler des talents que personne d'autre n'aurait détectés, fidéliser des collaborateurs qui partiraient ailleurs faute de se sentir vraiment vus. Votre risque, c'est de vous perdre dans cette individualisation jusqu'à ce qu'elle devienne injuste aux yeux du collectif, ou jusqu'à ce que vous soyez épuisé d'adapter votre management à chaque personne sans jamais vous appuyer sur rien de commun.",
+                atouts: ["Capacité exceptionnelle à révéler des talents atypiques que le système standard ignore", "Connaissance intime de chaque collaborateur : motivations, appétences, zones d'inconfort", "Excellence dans les situations de développement individuel complexes ou atypiques", "Talent pour créer des parcours professionnels originaux qui retiennent les profils rares", "Loyauté extrêmement forte de vos collaborateurs qui se sentent vus comme des personnes uniques"],
+                dangers: ["Difficultés structurelles à passer à l'échelle : votre approche nécessite du temps et de l'attention que vous n'avez pas avec de grandes équipes", "Risque d'iniquité perçue : ce qui est juste individuellement peut paraître injuste collectivement", "Tendance à la surcharge cognitive par accumulation des contextes individuels", "Incohérence apparente de vos décisions qui suit une logique invisible pour les autres", "Dépendance de vos collaborateurs à votre présence : leur développement est lié à vous personnellement"],
+                action: "Cette semaine, identifiez un principe de management que vous appliquez différemment pour chaque personne. Demandez-vous si ce principe pourrait devenir une règle du jeu collective tout en conservant une marge d'adaptation individuelle.",
+                plan90: {
+                    m1: { titre: "Mois 1 — Cartographier votre connaissance individuelle", semaines: [
+                        { s: "Semaine 1", t: "Créer votre carte des motivations", d: "Pour chacun de vos collaborateurs, notez sur une feuille : sa motivation principale, sa zone d'inconfort, et ce qui lui fait quitter mentalement une réunion. Si vous ne savez pas, c'est votre priorité du mois." },
+                        { s: "Semaine 2", t: "Tester votre équité perçue", d: "Demandez anonymement à votre équipe si elle perçoit votre management comme équitable. Pas uniforme — équitable. La différence est cruciale. Analysez les résultats sans vous défendre." },
+                        { s: "Semaine 3", t: "Identifier vos investissements disproportionnés", d: "Sur qui investissez-vous le plus de votre attention de développement ? Est-ce toujours justifié ? Identifiez un collaborateur que vous avez peut-être négligé et commencez à le rattraper." },
+                        { s: "Semaine 4", t: "Trouver vos principes communs", d: "Quels sont les 3 principes de management que vous appliquez à tous, sans exception ? Si vous n'en trouvez pas, c'est votre travail du mois prochain." }
+                    ]},
+                    m2: { titre: "Mois 2 — Construire un cadre commun adaptatif", semaines: [
+                        { s: "Semaine 5", t: "Co-créer des règles du jeu collectives", d: "Organisez un atelier avec votre équipe pour définir ensemble 5 règles du jeu communes. Votre rôle : garantir qu'elles laissent de la place à l'individualité sans créer d'injustice perçue." },
+                        { s: "Semaine 6", t: "Activer votre deuxième patrimoine", d: "Utilisez les outils de votre second patrimoine dans une situation concrète. Si vous êtes Artisan-Tisserand, créez des connexions entre collaborateurs complémentaires. Si Artisan-Ingénieur, formalisez vos pratiques individualisées dans un cadre." },
+                        { s: "Semaine 7", t: "Déléguer votre connaissance", d: "Identifiez deux collaborateurs qui pourraient mieux se connaître mutuellement. Organisez une session de co-développement entre eux. Votre connaissance de chacun sert à les connecter." },
+                        { s: "Semaine 8", t: "Passer à l'échelle", d: "Documentez votre méthode d'entretien individuel de façon assez précise pour qu'un autre manager puisse la reproduire. Testez-la sur un pair." }
+                    ]},
+                    m3: { titre: "Mois 3 — Institutionnaliser votre approche", semaines: [
+                        { s: "Semaine 9", t: "Créer un référentiel de personnalisation", d: "Formalisez votre grille de lecture individuelle : les questions que vous posez, les signaux que vous observez, les leviers que vous activez. C'est un actif pour votre organisation." },
+                        { s: "Semaine 10", t: "Former d'autres managers à votre approche", d: "Partagez votre méthode avec deux managers de votre organisation. Expliquez non pas ce que vous faites, mais pourquoi vous le faites. La transmission du sens est plus durable que la transmission de la technique." },
+                        { s: "Semaine 11", t: "Mesurer votre impact sur les trajectoires", d: "Listez les collaborateurs dont vous avez significativement transformé la trajectoire professionnelle. Qu'ont-ils en commun ? Qu'avez-vous fait de différent avec eux ? C'est votre théorie du changement." },
+                        { s: "Semaine 12", t: "Célébrer et projeter", d: "Organisez un moment de reconnaissance individuelle — une lettre personnalisée pour chaque membre de votre équipe qui nomme ce que vous avez vu en eux cette période. C'est votre cadeau de clôture, et votre signature managériale." }
+                    ]}
+                },
+                synergie: {
+                    A: { nom: "Le Système Vivant", signature: "Il crée des cadres qui s'adaptent à chaque individu.", texte: "L'Ingénieur vous apporte ce dont vous manquez le plus : la scalabilité. Ensemble, vous concevez des processus suffisamment solides pour tenir à l'échelle et suffisamment souples pour ne jamais nier l'individualité. Vous arrêtez de choisir entre équité et personnalisation. Vous inventez une troisième voie." },
+                    B: { nom: "Le Révélateur de Talents", signature: "Il voit ce que les autres ignorent.", texte: "L'Humaniste comprend l'état émotionnel, vous comprenez les aspirations. Ensemble, vous développez une connaissance de vos collaborateurs qui va bien au-delà de leur fiche de poste. Vous ne gérez plus des compétences — vous cultivez des trajectoires humaines uniques." },
+                    C: { nom: "L'Orchestre des Singularités", signature: "Il met la bonne personne au bon endroit.", texte: "Le Tisserand voit les connexions possibles, vous savez qui en a besoin. Ensemble, vous ne construisez pas un réseau au hasard — vous orchestrez des rencontres qui changent des trajectoires. Votre duo est celui qui fait dire à vos collaborateurs : 'c'est grâce à lui que j'ai rencontré la personne qui a tout changé pour moi.'" },
+                    D: { nom: "Le Leadership Sur-Mesure", signature: "Il inspire chacun à sa façon.", texte: "Le Leader fixe un cap universel, vous permettez à chacun d'y trouver son chemin personnel. Ensemble, vous proposez un leadership qui parle à tous sans que personne ne se sente interchangeable. Vos collaborateurs ne suivent pas la même vision — ils en vivent chacun une version qui les touche profondément." }
+                }
+            }
+        };
+
+        // Variables d'état
+        let questionActuelle = 0;
+        let reponses = {};
+        let dernierResultats = null;
+
+        function demarrerQuiz() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('quiz').style.display = 'block';
+            afficherQuestion();
+        }
+
+        function melangerTableau(tableau) {
+            const copie = [...tableau];
+            for (let i = copie.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copie[i], copie[j]] = [copie[j], copie[i]];
+            }
+            return copie;
+        }
+
+        function afficherQuestion() {
+            const situation = situations[questionActuelle];
+            const progression = (questionActuelle / situations.length) * 100;
+            document.getElementById('progress-text').textContent = 'Situation ' + (questionActuelle + 1) + ' sur ' + situations.length;
+            document.getElementById('progress-percent').textContent = Math.round(progression) + '%';
+            document.getElementById('progress-fill').style.width = progression + '%';
+            document.getElementById('question-tag').textContent = situation.titre;
+            document.getElementById('question-text').textContent = situation.contexte;
+            const reponsesMelangees = melangerTableau(situation.reponses);
+            let answersHTML = '';
+            for (let i = 0; i < reponsesMelangees.length; i++) {
+                const reponse = reponsesMelangees[i];
+                answersHTML += '<button type="button" class="answer-btn" onclick="selectionnerReponse(\'' + reponse.code + '\')">';
+                answersHTML += '<span class="answer-letter">' + String.fromCharCode(65 + i) + '</span>';
+                answersHTML += '<span class="answer-text">' + reponse.texte + '</span>';
+                answersHTML += '</button>';
+            }
+            document.getElementById('answers').innerHTML = answersHTML;
+        }
+
+        function selectionnerReponse(code) {
+            reponses[questionActuelle] = code;
+            if (questionActuelle < situations.length - 1) {
+                questionActuelle++;
+                setTimeout(afficherQuestion, 300);
+            } else {
+                setTimeout(afficherResultats, 500);
+            }
+        }
+
+        function calculerResultats() {
+            const scores = { A: 0, B: 0, C: 0, D: 0, E: 0 };
+            for (let key in reponses) { scores[reponses[key]]++; }
+            const sortedPatrimoines = Object.entries(scores).sort((a, b) => b[1] - a[1]).map(entry => ({ code: entry[0], score: entry[1] }));
+            const top3 = sortedPatrimoines.slice(0, 3);
+            const maxScore = sortedPatrimoines[0].score;
+            const total = Object.values(scores).reduce((a, b) => a + b, 0);
+            const moyenne = total / 5;
+            let variance = 0;
+            for (let code in scores) { variance += Math.pow(scores[code] - moyenne, 2); }
+            variance = variance / 5;
+            const ecartType = Math.sqrt(variance);
+            const isOrphelin = ecartType < 1.5 && maxScore <= 5;
+            const dominants = sortedPatrimoines.filter(p => p.score === maxScore);
+            const isHybride = !isOrphelin && dominants.length >= 2;
+            return { scores, sortedPatrimoines, top3, isHybride, isOrphelin, maxScore };
+        }
+
+        function dessinerRadar(scores, size) {
+            const categories = [
+                { code: "A", label: "Ingénieur", color: "#2563eb" },
+                { code: "B", label: "Humaniste", color: "#059669" },
+                { code: "C", label: "Tisserand", color: "#7c3aed" },
+                { code: "D", label: "Leader", color: "#dc2626" },
+                { code: "E", label: "Artisan", color: "#d97706" }
+            ];
+            const scoreMax = Math.max(...Object.values(scores));
+            const maxScoreRadar = Math.max(8, Math.ceil(scoreMax / 2) * 2);
+            const centerX = size / 2, centerY = size / 2;
+            const radius = size * 0.32;
+            const angleStep = (2 * Math.PI) / 5;
+            const startAngle = -Math.PI / 2;
+            function getPoint(index, value) {
+                const angle = startAngle + index * angleStep;
+                const r = (value / maxScoreRadar) * radius;
+                return { x: centerX + r * Math.cos(angle), y: centerY + r * Math.sin(angle) };
+            }
+            function getLabelPoint(index) {
+                const angle = startAngle + index * angleStep;
+                const r = radius + 45;
+                return { x: centerX + r * Math.cos(angle), y: centerY + r * Math.sin(angle) };
+            }
+            let svg = '<svg width="' + size + '" height="' + size + '" style="overflow:visible">';
+            const nbNiveaux = 4;
+            const niveaux = [];
+            for (let i = 1; i <= nbNiveaux; i++) { niveaux.push(i / nbNiveaux); }
+            for (let l = 0; l < niveaux.length; l++) {
+                let points = '';
+                for (let i = 0; i < categories.length; i++) {
+                    const angle = startAngle + i * angleStep;
+                    const r = radius * niveaux[l];
+                    points += (centerX + r * Math.cos(angle)) + ',' + (centerY + r * Math.sin(angle)) + ' ';
+                }
+                const opacity = l === niveaux.length - 1 ? '0.4' : '0.2';
+                svg += '<polygon points="' + points.trim() + '" fill="none" stroke="rgba(148,163,184,' + opacity + ')" stroke-width="1"/>';
+                const valeurGraduation = Math.round(maxScoreRadar * niveaux[l]);
+                const yPos = centerY - (radius * niveaux[l]) - 8;
+                svg += '<text x="' + (centerX + 12) + '" y="' + yPos + '" fill="#64748b" font-size="10" font-weight="500">' + valeurGraduation + '</text>';
+            }
+            svg += '<text x="' + (centerX + 8) + '" y="' + (centerY - 5) + '" fill="#64748b" font-size="10" font-weight="500">0</text>';
+            for (let i = 0; i < categories.length; i++) {
+                const angle = startAngle + i * angleStep;
+                svg += '<line x1="' + centerX + '" y1="' + centerY + '" x2="' + (centerX + radius * Math.cos(angle)) + '" y2="' + (centerY + radius * Math.sin(angle)) + '" stroke="rgba(148,163,184,0.3)" stroke-width="1"/>';
+            }
+            const dataPoints = [];
+            for (let i = 0; i < categories.length; i++) {
+                const score = scores[categories[i].code];
+                dataPoints.push(getPoint(i, score));
+            }
+            let pathData = '';
+            for (let i = 0; i < dataPoints.length; i++) {
+                pathData += (i === 0 ? 'M ' : 'L ') + dataPoints[i].x + ' ' + dataPoints[i].y + ' ';
+            }
+            pathData += 'Z';
+            svg += '<path d="' + pathData + '" fill="rgba(251,191,36,0.25)" stroke="#fbbf24" stroke-width="2.5"/>';
+            for (let i = 0; i < dataPoints.length; i++) {
+                svg += '<circle cx="' + dataPoints[i].x + '" cy="' + dataPoints[i].y + '" r="7" fill="' + categories[i].color + '" stroke="#0f172a" stroke-width="2"/>';
+            }
+            for (let i = 0; i < categories.length; i++) {
+                const labelPos = getLabelPoint(i);
+                const score = scores[categories[i].code];
+                svg += '<text x="' + labelPos.x + '" y="' + labelPos.y + '" text-anchor="middle" dominant-baseline="middle" fill="#e2e8f0" font-size="13" font-weight="600">' + categories[i].label + '</text>';
+                svg += '<text x="' + labelPos.x + '" y="' + (labelPos.y + 18) + '" text-anchor="middle" dominant-baseline="middle" fill="' + categories[i].color + '" font-size="15" font-weight="700">' + score + '</text>';
+            }
+            svg += '</svg>';
+            return svg;
+        }
+
+        function afficherResultats() {
+            const resultats = calculerResultats();
+            dernierResultats = resultats;
+            const scores = resultats.scores;
+            const top3 = resultats.top3;
+            const profilPrincipal = patrimoines[top3[0].code];
+            let html = '';
+
+            html += '<div class="resultats-header">';
+            html += '<p class="resultats-label">Votre patrimoine dominant</p>';
+            html += '<h2 class="resultats-title">' + profilPrincipal.icone + ' ' + profilPrincipal.nom + '</h2>';
+            html += '<p class="resultats-subtitle">' + profilPrincipal.sousTitre + '</p>';
+            html += '</div>';
+
+            html += '<div class="radar-container">';
+            html += '<h3 class="radar-title">Votre radar managérial</h3>';
+            html += dessinerRadar(scores, 300);
+            html += '</div>';
+
+            html += '<div class="top3-section">';
+            html += '<h2 class="top3-title">Vos trois patrimoines dominants</h2>';
+            for (let i = 0; i < 3; i++) {
+                const p = top3[i];
+                const profil = patrimoines[p.code];
+                const rankClass = i === 0 ? 'rank-1' : (i === 1 ? 'rank-2' : 'rank-3');
+                const rankLabel = i === 0 ? '1er' : (i === 1 ? '2ème' : '3ème');
+                html += '<div class="patrimoine-detail">';
+                html += '<div class="patrimoine-detail-header">';
+                html += '<div class="patrimoine-rank ' + rankClass + '">' + rankLabel + '</div>';
+                html += '<div class="patrimoine-detail-info">';
+                html += '<h3 class="patrimoine-detail-name">' + profil.nom + '</h3>';
+                html += '<p class="patrimoine-detail-score">' + p.score + ' points sur 20 · ' + Math.round(p.score/20*100) + '% de vos réponses</p>';
+                html += '</div>';
+                html += '<span class="patrimoine-detail-icon">' + profil.icone + '</span>';
+                html += '</div>';
+                html += '<p class="patrimoine-detail-desc">' + profil.adn + '</p>';
+                html += '<div class="patrimoine-detail-action">';
+                html += '<p class="patrimoine-detail-action-title">🎯 Action de la semaine</p>';
+                html += '<p class="patrimoine-detail-action-text">' + profil.action + '</p>';
+                html += '</div>';
+                html += '</div>';
+            }
+            html += '</div>';
+
+            const code1 = top3[0].code;
+            const code2 = top3[1].code;
+            const syn = (patrimoines[code1].synergie && patrimoines[code1].synergie[code2]) ? patrimoines[code1].synergie[code2] : null;
+            if (syn) {
+                html += '<div class="synergie-card">';
+                html += '<div class="synergie-badge">🔗 Votre alliance naturelle</div>';
+                html += '<h3 class="synergie-nom">' + syn.nom + '</h3>';
+                html += '<p class="synergie-signature">' + syn.signature + '</p>';
+                html += '<p class="synergie-title" style="font-size:1rem;margin-top:1rem;margin-bottom:0.5rem;font-family:inherit;font-weight:600;color:rgba(255,255,255,0.7);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">' + patrimoines[code1].nom + ' + ' + patrimoines[code2].nom + '</p>';
+                html += '<p class="synergie-text">' + syn.texte + '</p>';
+                html += '</div>';
+            }
+
+            html += '<div class="grid">';
+            html += '<div class="card-atouts"><div class="card-header"><span class="card-header-icon">💪</span><h3 class="card-header-title">Vos super-pouvoirs</h3></div><ul class="card-list">';
+            for (let i = 0; i < profilPrincipal.atouts.length; i++) { html += '<li>' + profilPrincipal.atouts[i] + '</li>'; }
+            html += '</ul></div>';
+            html += '<div class="card-dangers"><div class="card-header"><span class="card-header-icon">⚠️</span><h3 class="card-header-title">Vos angles morts</h3></div><ul class="card-list">';
+            for (let i = 0; i < profilPrincipal.dangers.length; i++) { html += '<li>' + profilPrincipal.dangers[i] + '</li>'; }
+            html += '</ul></div>';
+            html += '</div>';
+
+            /* Plan 90 jours */
+            const plan = profilPrincipal.plan90;
+            html += '<div class="action-plan">';
+            html += '<h3 class="action-plan-title">📋 Votre plan d\'action sur 90 jours</h3>';
+            const moisColors = ['#2563eb','#059669','#d97706'];
+            const moisData = [plan.m1, plan.m2, plan.m3];
+            for (let m = 0; m < 3; m++) {
+                const md = moisData[m];
+                html += '<div class="plan-mois" style="margin-bottom:1.5rem;">';
+                html += '<div class="plan-mois-titre" style="background:linear-gradient(135deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));border-left:4px solid ' + moisColors[m] + ';padding:0.85rem 1.2rem;border-radius:0 10px 10px 0;margin-bottom:0.75rem;">';
+                html += '<span style="font-weight:800;font-size:1rem;color:#f1f5f9;">' + md.titre + '</span>';
+                html += '</div>';
+                for (let s = 0; s < md.semaines.length; s++) {
+                    const sem = md.semaines[s];
+                    html += '<div class="action-item">';
+                    html += '<div class="action-item-header">';
+                    html += '<span class="action-item-number" style="background:' + moisColors[m] + ';min-width:28px;">' + (m*4+s+1) + '</span>';
+                    html += '<span class="action-item-title"><span style="color:' + moisColors[m] + ';font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:2px;">' + sem.s + '</span>' + sem.t + '</span>';
+                    html += '</div>';
+                    html += '<p class="action-item-desc">' + sem.d + '</p>';
+                    html += '</div>';
+                }
+                html += '</div>';
+            }
+            html += '</div>';
+
+            const sortedCodes = ['A','B','C','D','E'].sort(function(a,b){ return scores[b]-scores[a]; });
+            html += '<div class="scores-card"><h3 class="scores-title">Détail complet de vos scores</h3>';
+            for (let i = 0; i < sortedCodes.length; i++) {
+                const code = sortedCodes[i];
+                html += '<div class="score-row"><div class="score-label"><span class="score-icon">' + patrimoines[code].icone + '</span><span class="score-name">' + patrimoines[code].nom + '</span></div>';
+                html += '<div class="score-bar"><div class="score-fill" style="width:' + ((scores[code]/20)*100) + '%;background:' + patrimoines[code].gradient + '"></div></div>';
+                html += '<span class="score-value">' + scores[code] + '/20</span></div>';
+            }
+            html += '</div>';
+
+            /* CTA Benjamin */
+            html += '<div class="cta-benjamin">';
+            html += '<h3>🌿 Pour aller plus loin avec Benjamin Chaminade</h3>';
+            html += '<div class="cta-offer"><div class="co-title">🔬 Diagnostic approfondi</div><div class="co-desc">Audit complet avec entretiens, observations terrain et cartographie des patrimoines de votre équipe de direction.</div></div>';
+            html += '<div class="cta-offer"><div class="co-title">🚀 Accompagnement transformation</div><div class="co-desc">Formation des managers, ateliers patrimoine d\'équipe, évolution culturelle sur mesure.</div></div>';
+            html += '<div class="cta-offer"><div class="co-title">🎤 Conférence inspirante</div><div class="co-desc">Keynote 45 min pour créer le déclic collectif et donner envie d\'agir dès le lundi matin.</div></div>';
+            html += '<div style="text-align:center;"><a href="https://benjaminchaminade.com/contact/" target="_blank" rel="noopener noreferrer" class="cta-contact-btn">✉️ Contacter Benjamin Chaminade</a></div>';
+            html += '</div>';
+
+            html += '<div class="final-message"><p>Votre patrimoine managérial n\'est pas une limite, c\'est une fondation. Ne cherchez pas à tout changer : amplifiez vos forces, compensez vos angles morts en vous entourant bien, et développez consciemment les patrimoines qui vous manquent. Le manager complet n\'existe pas — le manager conscient, lui, fait des miracles.</p></div>';
+
+            /* Boutons */
+            html += '<div class="btn-row">';
+            html += '<button type="button" class="btn-word" onclick="exporterWord()">📄 Télécharger le rapport Word</button>';
+            html += '<button type="button" class="btn-secondary" onclick="recommencer()">↻ Refaire le test</button>';
+            html += '</div>';
+
+            html += '<p class="footer-note">Issu du livre « Management Régénératif » de Benjamin Chaminade · <a href="https://benjaminchaminade.com" target="_blank" rel="noopener noreferrer" style="color:#F7931E;text-decoration:none;">benjaminchaminade.com</a></p>';
+
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('resultats').style.display = 'block';
+            document.getElementById('resultats').innerHTML = html;
+            document.getElementById('resultats').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function recommencer() {
+            questionActuelle = 0;
+            reponses = {};
+            dernierResultats = null;
+            document.getElementById('resultats').style.display = 'none';
+            document.getElementById('resultats').innerHTML = '';
+            document.getElementById('intro').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* ============================================================
+           EXPORT WORD (.docx) via JSZip — radar PNG sur canvas
+        ============================================================ */
+        function exporterWord() {
+            if (!dernierResultats) return;
+
+            /* Dessine le radar sur un canvas offscreen et retourne une Promise<base64png> */
+            function dessinerRadarCanvas(scoresObj) {
+                return new Promise(function(resolve) {
+                    var size = 500;
+                    var canvas = document.createElement('canvas');
+                    canvas.width = size; canvas.height = size;
+                    var ctx = canvas.getContext('2d');
+
+                    var cx = size / 2, cy = size / 2;
+                    var radius = 160;
+                    var cats = [
+                        { code: 'A', label: 'Ingénieur',  score: scoresObj.A, color: '#2563eb' },
+                        { code: 'B', label: 'Humaniste',  score: scoresObj.B, color: '#059669' },
+                        { code: 'C', label: 'Tisserand',  score: scoresObj.C, color: '#7c3aed' },
+                        { code: 'D', label: 'Leader',     score: scoresObj.D, color: '#dc2626' },
+                        { code: 'E', label: 'Artisan',    score: scoresObj.E, color: '#d97706' }
+                    ];
+                    var maxS = Math.max(8, Math.ceil(Math.max.apply(null, Object.values(scoresObj)) / 2) * 2);
+                    var ang0 = -Math.PI / 2;
+                    var step = (2 * Math.PI) / 5;
+
+                    function ptX(i, v) { return cx + ((v / maxS) * radius) * Math.cos(ang0 + i * step); }
+                    function ptY(i, v) { return cy + ((v / maxS) * radius) * Math.sin(ang0 + i * step); }
+                    function lbX(i) { return cx + (radius + 58) * Math.cos(ang0 + i * step); }
+                    function lbY(i) { return cy + (radius + 58) * Math.sin(ang0 + i * step); }
+
+                    /* Fond blanc (pour lisibilité dans Word) */
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, size, size);
+
+                    /* Cadre léger */
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.lineWidth = 1;
+                    ctx.strokeRect(2, 2, size - 4, size - 4);
+
+                    /* Grilles */
+                    for (var l = 1; l <= 4; l++) {
+                        ctx.beginPath();
+                        for (var i = 0; i < 5; i++) {
+                            var x = cx + (radius * l / 4) * Math.cos(ang0 + i * step);
+                            var y = cy + (radius * l / 4) * Math.sin(ang0 + i * step);
+                            i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                        }
+                        ctx.closePath();
+                        ctx.strokeStyle = l === 4 ? 'rgba(100,116,139,0.5)' : 'rgba(100,116,139,0.2)';
+                        ctx.lineWidth = l === 4 ? 1.5 : 1;
+                        ctx.stroke();
+                        /* Valeur de graduation */
+                        var gv = Math.round(maxS * l / 4);
+                        ctx.fillStyle = '#64748b';
+                        ctx.font = '11px Arial';
+                        ctx.textAlign = 'left';
+                        ctx.fillText(gv, cx + 6, cy - (radius * l / 4) - 4);
+                    }
+                    /* 0 au centre */
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '11px Arial';
+                    ctx.fillText('0', cx + 4, cy - 4);
+
+                    /* Axes */
+                    for (var i = 0; i < 5; i++) {
+                        ctx.beginPath();
+                        ctx.moveTo(cx, cy);
+                        ctx.lineTo(cx + radius * Math.cos(ang0 + i * step), cy + radius * Math.sin(ang0 + i * step));
+                        ctx.strokeStyle = 'rgba(100,116,139,0.35)';
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+
+                    /* Zone de données */
+                    ctx.beginPath();
+                    for (var i = 0; i < cats.length; i++) {
+                        var x = ptX(i, cats[i].score), y = ptY(i, cats[i].score);
+                        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+                    }
+                    ctx.closePath();
+                    ctx.fillStyle = 'rgba(251,191,36,0.22)';
+                    ctx.fill();
+                    ctx.strokeStyle = '#f59e0b';
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+
+                    /* Points colorés */
+                    for (var i = 0; i < cats.length; i++) {
+                        ctx.beginPath();
+                        ctx.arc(ptX(i, cats[i].score), ptY(i, cats[i].score), 7, 0, 2 * Math.PI);
+                        ctx.fillStyle = cats[i].color;
+                        ctx.fill();
+                        ctx.strokeStyle = '#ffffff';
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+
+                    /* Labels avec fond blanc pour lisibilité */
+                    for (var i = 0; i < cats.length; i++) {
+                        var lx = lbX(i), ly = lbY(i);
+                        ctx.font = 'bold 13px Arial';
+                        ctx.textAlign = 'center';
+                        ctx.textBaseline = 'middle';
+                        /* Fond blanc derrière le texte */
+                        var tw = ctx.measureText(cats[i].label).width;
+                        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+                        ctx.fillRect(lx - tw/2 - 4, ly - 10, tw + 8, 14);
+                        ctx.fillStyle = '#1e293b';
+                        ctx.fillText(cats[i].label, lx, ly);
+                        /* Score en couleur */
+                        ctx.font = 'bold 15px Arial';
+                        ctx.fillStyle = cats[i].color;
+                        ctx.fillText(cats[i].score + '/20', lx, ly + 18);
+                    }
+
+                    resolve(canvas.toDataURL('image/png').split(',')[1]);
+                });
+            }
+
+            /* Construire le docx après rendu du canvas */
+            dessinerRadarCanvas(dernierResultats.scores).then(function(pngBase64) {
+                buildAndDownloadDocx(pngBase64);
+            });
+
+            function buildAndDownloadDocx(pngBase64) {
+                var r = dernierResultats;
+                var scores = r.scores;
+                var top3 = r.top3;
+                var prof1 = patrimoines[top3[0].code];
+                var prof2 = patrimoines[top3[1].code];
+                var prof3 = patrimoines[top3[2].code];
+                var date = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
+
+                function xmlEsc(s) {
+                    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+                }
+                function scoreBar(code) {
+                    return scores[code] + '/20 (' + Math.round((scores[code]/20)*100) + '%)';
+                }
+                function liItems(arr) {
+                    return arr.map(function(t) {
+                        return '<w:p><w:pPr><w:pStyle w:val="ListBullet"/></w:pPr><w:r><w:t xml:space="preserve">' + xmlEsc(t) + '</w:t></w:r></w:p>';
+                    }).join('');
+                }
+                function heading(text, level) {
+                    return '<w:p><w:pPr><w:pStyle w:val="Heading' + level + '"/></w:pPr><w:r><w:t xml:space="preserve">' + xmlEsc(text) + '</w:t></w:r></w:p>';
+                }
+                function para(text, bold, color) {
+                    var rpr = '';
+                    if (bold || color) { rpr = '<w:rPr>'; if (bold) rpr += '<w:b/>'; if (color) rpr += '<w:color w:val="' + color + '"/>'; rpr += '</w:rPr>'; }
+                    return '<w:p><w:r>' + rpr + '<w:t xml:space="preserve">' + xmlEsc(text) + '</w:t></w:r></w:p>';
+                }
+                function paraItalic(text, color) {
+                    var col = color ? '<w:color w:val="' + color + '"/>' : '';
+                    return '<w:p><w:r><w:rPr><w:i/>' + col + '</w:rPr><w:t xml:space="preserve">' + xmlEsc(text) + '</w:t></w:r></w:p>';
+                }
+                function separateur(color) {
+                    var c = color || 'D97706';
+                    return '<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="' + c + '"/></w:pBdr></w:pPr></w:p>';
+                }
+                function pageBreak() {
+                    return '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+                }
+                function centeredPara(text, bold, sz, color) {
+                    var rpr = '<w:rPr>'; if (bold) rpr += '<w:b/>'; if (sz) rpr += '<w:sz w:val="' + sz + '"/>'; if (color) rpr += '<w:color w:val="' + color + '"/>'; rpr += '</w:rPr>';
+                    return '<w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r>' + rpr + '<w:t xml:space="preserve">' + xmlEsc(text) + '</w:t></w:r></w:p>';
+                }
+
+                /* DrawingML inline image — EMU : 1 cm = 360000 EMU, image 12cm × 12cm */
+                var emuW = 4320000, emuH = 4320000;
+                function imageML() {
+                    return '<w:p><w:pPr><w:jc w:val="center"/></w:pPr>'
+                        + '<w:r><w:drawing>'
+                        + '<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">'
+                        + '<wp:extent cx="' + emuW + '" cy="' + emuH + '"/>'
+                        + '<wp:effectExtent l="0" t="0" r="0" b="0"/>'
+                        + '<wp:docPr id="1" name="Radar"/>'
+                        + '<wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr>'
+                        + '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
+                        + '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+                        + '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">'
+                        + '<pic:nvPicPr><pic:cNvPr id="1" name="Radar"/><pic:cNvPicPr/></pic:nvPicPr>'
+                        + '<pic:blipFill>'
+                        + '<a:blip r:embed="rIdImg1" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/>'
+                        + '<a:stretch><a:fillRect/></a:stretch>'
+                        + '</pic:blipFill>'
+                        + '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + emuW + '" cy="' + emuH + '"/></a:xfrm>'
+                        + '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
+                        + '</pic:pic></a:graphicData></a:graphic>'
+                        + '</wp:inline></w:drawing></w:r></w:p>';
+                }
+
+                var body = '';
+
+                /* PAGE DE GARDE */
+                body += centeredPara('', false, '24', null);
+                body += centeredPara('Patrimoine Managerial', true, '56', 'D97706');
+                body += centeredPara('Rapport de resultats personnalise', false, '28', '334155');
+                body += centeredPara('Base sur le Chapitre 3 du livre Management Regeneratif', false, '22', '64748b');
+                body += centeredPara('Benjamin Chaminade', false, '24', 'F7931E');
+                body += centeredPara('Rapport genere le ' + date, false, '20', '94a3b8');
+                body += separateur('D97706');
+                body += centeredPara('Votre radar managerial', false, '22', '1e293b');
+                body += centeredPara('', false, '12', null);
+                body += imageML();
+                body += pageBreak();
+
+                /* SECTION 1 : PROFIL DOMINANT */
+                body += heading(prof1.nom + ' - Votre patrimoine dominant', 1);
+                body += paraItalic(prof1.sousTitre, 'D97706');
+                body += para('', false);
+                body += para(prof1.adn, false);
+                body += para('', false);
+                body += heading('Super-pouvoirs', 2);
+                body += liItems(prof1.atouts);
+                body += heading('Angles morts a surveiller', 2);
+                body += liItems(prof1.dangers);
+                body += para('', false);
+                body += para('Action de la semaine', true, '059669');
+                body += para(prof1.action, false);
+                body += separateur();
+
+                /* SECTION 2 : TOP 3 */
+                body += heading('Vos trois patrimoines dominants', 1);
+                [{ p: prof1, s: top3[0] }, { p: prof2, s: top3[1] }, { p: prof3, s: top3[2] }].forEach(function(item, idx) {
+                    var rang = idx === 0 ? '1er - Patrimoine dominant' : (idx === 1 ? '2eme - Ressource complementaire' : '3eme - Reserve latente');
+                    body += heading(rang + ' : ' + item.p.nom + ' (' + item.s.score + '/20)', 2);
+                    body += paraItalic(item.p.sousTitre, null);
+                    body += para(item.p.adn, false);
+                    body += para('', false);
+                });
+                body += separateur();
+
+                /* SECTION 3 : SYNERGIE */
+                var c1 = top3[0].code, c2 = top3[1].code;
+                if (patrimoines[c1].synergie && patrimoines[c1].synergie[c2]) {
+                    var synData = patrimoines[c1].synergie[c2];
+                    body += heading('Votre alliance naturelle : ' + synData.nom, 1);
+                    body += paraItalic(synData.signature, '7c3aed');
+                    body += para('', false);
+                    body += para(prof1.nom + ' + ' + prof2.nom, true, '64748b');
+                    body += para(synData.texte, false);
+                    body += separateur('7c3aed');
+                }
+
+                /* SECTION 4 : PLAN 90 JOURS */
+                body += heading("Plan d'action sur 90 jours", 1);
+                var plan = prof1.plan90;
+                var moisData = [plan.m1, plan.m2, plan.m3];
+                var moisColors = ['1e40af', '047857', 'b45309'];
+                moisData.forEach(function(md, mi) {
+                    body += heading(md.titre, 2);
+                    md.semaines.forEach(function(sem, si) {
+                        var num = mi * 4 + si + 1;
+                        body += '<w:p><w:r><w:rPr><w:b/><w:color w:val="' + moisColors[mi] + '"/></w:rPr><w:t xml:space="preserve">' + xmlEsc(num + '. ' + sem.s + ' - ' + sem.t) + '</w:t></w:r></w:p>';
+                        body += para(sem.d, false);
+                        body += para('', false);
+                    });
+                });
+                body += separateur();
+
+                /* SECTION 5 : SCORES */
+                body += heading('Detail complet de vos scores', 1);
+                var sortedCodes = ['A','B','C','D','E'].sort(function(a,b){ return scores[b]-scores[a]; });
+                sortedCodes.forEach(function(code, idx) {
+                    var p = patrimoines[code];
+                    var rang = idx === 0 ? '1er' : ((idx+1) + 'eme');
+                    body += para(rang + ' - ' + p.nom + ' : ' + scoreBar(code), idx === 0);
+                });
+                body += separateur();
+
+                /* SECTION 6 : CTA */
+                body += heading('Pour aller plus loin avec Benjamin Chaminade', 1);
+                body += para('Diagnostic approfondi', true, 'D97706');
+                body += para("Audit complet avec entretiens, observations terrain et cartographie des patrimoines de votre equipe de direction.", false);
+                body += para('', false);
+                body += para('Accompagnement transformation', true, 'D97706');
+                body += para("Formation des managers, ateliers patrimoine d'equipe, evolution culturelle sur mesure.", false);
+                body += para('', false);
+                body += para('Conference inspirante', true, 'D97706');
+                body += para("Keynote 45 min pour creer le declic collectif et donner envie d'agir des le lundi matin.", false);
+                body += para('', false);
+                body += para('Contact : https://benjaminchaminade.com/contact/', false, '2563eb');
+
+                /* ASSEMBLAGE XML */
+                var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                    + '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                    + '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:rPr><w:sz w:val="22"/><w:color w:val="1E293B"/></w:rPr><w:pPr><w:spacing w:after="160"/></w:pPr></w:style>'
+                    + '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="34"/><w:color w:val="0f172a"/></w:rPr><w:pPr><w:spacing w:before="400" w:after="160"/></w:pPr></w:style>'
+                    + '<w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="26"/><w:color w:val="334155"/></w:rPr><w:pPr><w:spacing w:before="280" w:after="120"/></w:pPr></w:style>'
+                    + '<w:style w:type="paragraph" w:styleId="ListBullet"><w:name w:val="List Bullet"/><w:basedOn w:val="Normal"/><w:pPr><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="80"/></w:pPr></w:style>'
+                    + '</w:styles>';
+
+                var numbering = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                    + '<w:numbering xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                    + '<w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="*"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="720" w:hanging="360"/></w:pPr></w:lvl></w:abstractNum>'
+                    + '<w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num>'
+                    + '</w:numbering>';
+
+                var docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                    + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+                    + ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"'
+                    + ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
+                    + ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"'
+                    + ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+                    + '<w:body>' + body
+                    + '<w:sectPr><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr>'
+                    + '</w:body></w:document>';
+
+                var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                    + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+                    + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                    + '<Default Extension="xml" ContentType="application/xml"/>'
+                    + '<Default Extension="png" ContentType="image/png"/>'
+                    + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+                    + '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+                    + '<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>'
+                    + '</Types>';
+
+                var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                    + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                    + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+                    + '</Relationships>';
+
+                var wordRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                    + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+                    + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+                    + '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>'
+                    + '<Relationship Id="rIdImg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/radar.png"/>'
+                    + '</Relationships>';
+
+                /* Convertir base64 PNG en Uint8Array pour JSZip */
+                function b64ToUint8(b64) {
+                    var bin = atob(b64), arr = new Uint8Array(bin.length);
+                    for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+                    return arr;
+                }
+
+                var zip = new JSZip();
+                zip.file('[Content_Types].xml', contentTypes);
+                zip.file('_rels/.rels', rels);
+                zip.file('word/document.xml', docXml);
+                zip.file('word/styles.xml', styles);
+                zip.file('word/numbering.xml', numbering);
+                zip.file('word/_rels/document.xml.rels', wordRels);
+                zip.file('word/media/radar.png', b64ToUint8(pngBase64));
+
+                zip.generateAsync({ type: 'blob' }).then(function(blob) {
+                    var url = URL.createObjectURL(blob);
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'Patrimoine-Managerial-' + new Date().toISOString().split('T')[0] + '.docx';
+                    document.body.appendChild(a);
+                    a.click();
+                    setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
